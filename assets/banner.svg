@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="320">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+
+  <!-- Animated Background Orbs -->
+  <circle cx="220" cy="100" r="180" fill="url(#orb1)">
+    <animate attributeName="cx" values="220;280;220" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="100;140;100" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="980" cy="220" r="200" fill="url(#orb2)">
+    <animate attributeName="cx" values="980;920;980" dur="11s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="220;180;220" dur="9s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Animated Background Network / API Flow Lines -->
+  <g stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.5" fill="none">
+    <path d="M 40 270 Q 300 220 600 265 T 1160 250">
+      <animate attributeName="stroke-dashoffset" from="1000" to="0" dur="12s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 40 55 Q 350 90 650 45 T 1160 65" stroke="#c084fc" stroke-opacity="0.16"/>
+  </g>
+
+  <!-- Subtle Floating Status Pills (kept in background corners) -->
+  <g opacity="0.75">
+    <rect x="60" y="38" width="110" height="26" rx="13" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="115" y="55" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#7dd3fc" text-anchor="middle">200 OK • Mock</text>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="4.5s" repeatCount="indefinite"/>
+  </g>
+
+  <g opacity="0.75">
+    <rect x="1015" y="38" width="125" height="26" rx="13" fill="#1e293b" stroke="#c084fc" stroke-opacity="0.45"/>
+    <text x="1077" y="55" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#e9d5ff" text-anchor="middle">K8s • Sandbox</text>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 5; 0 0" dur="5s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Foreground Title & Subtitle (always unobstructed) -->
+  <g>
+    <text x="600" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="url(#titleGrad)" text-anchor="middle" letter-spacing="-0.5">
+      Awesome API Sandbox &amp; Testing Environments
+    </text>
+    <text x="600" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#cbd5e1" text-anchor="middle">
+      Curated Open-Source API Mocking, Cloud Emulators, Traffic Replay &amp; SaaS Sandboxes
+    </text>
+    <rect x="480" y="218" width="240" height="3" rx="1.5" fill="url(#titleGrad)" opacity="0.85"/>
+  </g>
+</svg>
